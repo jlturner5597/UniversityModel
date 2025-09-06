@@ -1,0 +1,287 @@
+Surpass University Model: Roles and Permissions Specification
+Overview
+
+The Surpass University Model is a configuration of roles and permissions that allows multiple university programs to operate within a single Surpass instance. In this model, each program is given its own private Center – an isolated space within Surpass – to host and deliver all content (items, tests, candidates, etc.) independently. All roles in this model are assigned at the center level, meaning a user’s permissions apply only to their specific program’s center. This ensures each university program can manage its exams and content autonomously, while still being part of the shared Surpass platform.
+
+This document provides a technical outline of the roles and permissions in the University Model and the capabilities they grant. It also explains which additional roles are not included by default (for simplicity) and the rationale behind those decisions. Each role is organized by the Surpass module it belongs to, and the permissions it confers define what actions users in that role can perform. Short descriptions and context are given to clarify how each role functions in a university program setting.
+
+Setup Module Roles
+
+The Setup module roles govern the foundational data for a program’s center, such as subjects, candidates, and user accounts. These roles allow university program administrators to configure the basic elements required before any item authoring or testing takes place.
+
+Create Subjects
+
+Permission: Create Subjects – Edit Rights
+
+Capability: Users with the Create Subjects role can create new Subjects in the center’s item bank. A Subject in Surpass typically represents a course, topic area, or examination category under which items and tests are organized. With this permission, the user can add new subjects (and associated metadata) for their program. This is essential for structuring content by academic discipline or course. (For example, a program admin can create subjects like “Math 101” or “History Department Exams” to categorize their items and tests accordingly.)
+
+Manage Candidates
+
+Permissions: Manage Candidates – Edit Rights; Enable Custom Reasonable Adjustments – Edit Rights
+
+Capability: The Manage Candidates role allows users to create, edit, and manage candidate records within their center. In a university context, “candidates” are usually the students or examinees. With this role, an administrator can register new students for exams, update their details, or remove candidates as needed. They can also organize candidates into groups if required for scheduling.
+
+The inclusion of Enable Custom Reasonable Adjustments means the user can configure special accommodations for candidates. Reasonable adjustments (accommodations) might include extra time, separate room requirements, or assistive technology, to support candidates with disabilities or special needs. With this permission, the center can set custom accommodation flags or extended time allocations on a per-candidate basis. This ensures that each program can manage its students’ special requirements directly within Surpass.
+
+Manage Subjects
+
+Permission: Manage Subjects – Edit Rights
+
+Capability: Users with Manage Subjects rights can modify and organize subjects in the center. This includes editing subject information (such as subject name or description), and potentially enabling or disabling subjects for use. In practice, this role allows a program to control which subjects are active and to manage the structure of their subject hierarchy over time. For instance, if a department changes the name of a course or wants to retire a subject from use, a user with Manage Subjects can make those changes. Essentially, this role is about ongoing maintenance of the subject list beyond the initial creation (which is handled by the Create Subjects role).
+
+Manage Users
+
+Permission: Manage Users – Edit Rights
+
+Capability: The Manage Users role grants the ability to administer user accounts within the center. This includes creating new user accounts for staff or faculty, assigning roles to users, editing user details, and deactivating or deleting users who no longer need access. In the University Model, each program can have its own item authors, exam managers, proctors, etc., and the Manage Users role lets a designated administrator in the program assign the appropriate roles (from those listed in this model) to the right people. This decentralizes user management: each program doesn’t have to rely on a central admin to add or manage their staff in Surpass. For example, if a new instructor joins and needs access to the item bank, a center admin with Manage Users can quickly create an account for them and grant them the Item Authoring role without affecting other centers.
+
+Item Authoring Module Roles
+
+The Item Authoring module roles control access to the item bank and item editing functionality. In the University Model, item authoring is typically restricted to a custom role that limits authors to only the necessary item lifecycle stages, ensuring a simplified workflow.
+
+Universities – Item Bank Only (Custom Role)
+
+Item Permissions: Edit rights to items in Draft and Live status only (no access to items at other workflow statuses like Reviewed, Approved, or Archived).
+
+Additional Permissions: Item Search – Edit Rights; Item Lists – Edit Rights; Bulk Update – Edit Rights; Share Items – Edit Rights; Move Items – Edit Rights.
+
+Capability: The Universities – Item Bank Only role is a custom role designed for content creators (e.g. faculty or item writers) in each program. It provides robust item authoring capabilities while restricting access to certain item states to keep the workflow manageable:
+
+Author and Edit Items: Users can create new items (questions) and edit them while they are in the Draft stage. They can also edit items after they have been published to Live (for example, to make minor corrections or updates to live items if policies allow). However, they cannot access or modify items in intermediate workflow statuses that are outside their remit (such as items under peer review or in pending approval status, if those statuses exist). This prevents authors from intervening in formal review processes or editing items that have been flagged for retirement, ensuring quality control.
+
+Search and Organize: With Item Search and Item Lists permissions, authors can search the item bank and create/save item lists for easier organization. They can filter items by subject, status, tags, etc., to find content or group items into logical sets (e.g., a list of items for a specific topic or an upcoming exam).
+
+Bulk Update: Authors can perform bulk actions on items (where they have rights). For example, using Bulk Update, an author might change the metadata on a batch of Draft items (such as adding a keyword or adjusting scoring) all at once, rather than editing each item individually. This improves efficiency when managing many items.
+
+Share Items: This permission allows users to share items with other centers or projects, if the Surpass configuration permits cross-center item sharing. In the university context, items are usually kept private to each program’s center. However, if collaboration is needed (for example, two programs sharing a common course or question pool), this permission would allow an item to be shared or copied to another center or a shared subject. It could also be used to share items with external reviewers or with a central administrator if needed.
+
+Move Items: Users can move items from one subject or folder to another within their center’s item bank. This helps in reorganizing content – for instance, if an item was created under the wrong subject or if a new subject structure is adopted, items can be relocated accordingly. Move Items ensures the item bank remains well-organized as content evolves.
+
+Overall, the Item Bank Only role empowers university program authors to develop and manage exam content while maintaining a controlled workflow. They have the tools to create rich item banks and keep them organized, but they won’t see or interfere with items that are outside the Draft/Live scope (such as items undergoing quality review or that have been archived), unless given additional permissions. This focused access aligns with a simplified authoring process suitable for many academic programs.
+
+Test Creation Module Roles
+
+The Test Creation module is where item bank content is assembled into exams (tests) and test forms. In the University Model, the role in this module gives users the ability to construct and publish tests for their program’s subjects.
+
+Create Tests
+
+Permission: Create Tests – Edit Rights
+
+Capability: Users with the Create Tests role can create and manage tests within their center. This includes building new test definitions (selecting which items go into an exam, setting the structure and timing, etc.) and publishing test forms ready for delivery. Key abilities conferred by this role are:
+
+Test Assembly: The user can initiate a new test in Surpass and choose items from the item bank (subjects they have access to) to include. They can organize items into sections, set the order (or randomization rules), apply scoring rules, and configure test settings (time limits, navigation rules, security settings like whether the test is open-book, etc.). Essentially, they design the exam paper.
+
+Form Management: Once a test blueprint is created, this role allows publishing test forms (specific versions of the test). For example, if multiple forms (A/B versions) are needed for security or different dates, the user can duplicate and modify forms as needed. They can also manage the status of test forms (e.g., designate which form is current Live form, retire old forms, etc.).
+
+Preview and Validation: The test creator can preview the test to ensure items display correctly and that the test flow is as intended. They may also perform validation checks (for instance, ensuring there are no key errors or that the scoring adds up to 100%).
+
+Edit Existing Tests: With edit rights, they can also revise tests – adding or removing items, changing settings – if a test is still in a modifiable state (e.g., not yet delivered or not locked). If a test is Live and already delivered, changes might require creating a new form depending on Surpass rules, but this role is what allows initiating those changes.
+
+In context, the Create Tests role is typically assigned to program assessment leads or exam coordinators who take the items authored by subject matter experts and compile them into the final exams. This role ensures each program can independently create exams tailored to their curriculum and schedule them for delivery.
+
+Test Administration Module Roles
+
+The Test Administration module covers all activities related to delivering tests to candidates and managing those test sessions and results. In the University Model, these roles are crucial for exam officers, invigilators (proctors), and graders in each program. Each role below corresponds to a specific set of tasks in the test administration lifecycle – from scheduling and monitoring exams, to grading and reviewing results.
+
+Audit
+
+Permissions: Audit Scripts – Edit Rights; Show to Centre / Hide from Centre – Edit Rights; Flag for Re-Mark / Cancel Re-Mark – Edit Rights
+
+Capability: The Audit role is focused on quality control and oversight of completed test scripts (exam submissions). It allows certain administrative users to review and manage results before they are finalized or released. Capabilities include:
+
+Audit Scripts: The user can access all candidate test scripts (i.e. the record of a candidate’s answers and scores) in an audit or review capacity. Typically, this means they have a special view of submitted scripts for all candidates in their center, possibly in a dedicated “Audit” or results review screen. This permission is often used to conduct a final check on marking accuracy or to sample check certain scripts for consistency. It’s a read/write permission, so they may be allowed to add audit notes or make final adjustments if necessary.
+
+Show/Hide to Centre: This permission lets the user control the visibility of test results to the center or to candidates. For example, after an exam is marked, results might initially be hidden from candidates (and possibly from some center reports) until a certain release date or until auditing is done. A user with this role could show results to the centre – making the results visible in reports and to candidate portals – or hide them again if needed. In a university setting, this could be used to coordinate results release (ensuring all grades are reviewed before students see them) or to temporarily withhold a specific result if an issue is identified.
+
+Flag for Re-Mark / Cancel Re-Mark: This allows the user to mark a candidate’s script for re-marking (and conversely, cancel a re-mark request). Flagging for re-mark indicates that the script should undergo an additional round of grading – for instance, if a student appealed their score or if an irregularity was found in the marking. The Audit role user can identify such scripts and flag them so that graders (with the Grade role) know to perform a second marking or review. If the issue is resolved or the appeal is withdrawn, the user can cancel the re-mark flag. This ensures that the program has the ability to manage grade appeals and quality assurance checks internally.
+
+Rationale: In the default University Model, Audit is included to give programs a way to perform internal quality assurance on exams without necessarily involving a formal “moderation” workflow (which is a separate role, discussed later as optional). It covers basic oversight tasks like reviewing scripts and handling re-mark requests, which are often sufficient for university needs.
+
+Bulk Schedule
+
+Permission: Bulk Schedule – Edit Rights
+
+Capability: The Bulk Schedule role allows users to schedule tests for many candidates at once in a single operation. Instead of scheduling candidates one by one, the user can perform a bulk scheduling action – for example, uploading a CSV file of candidates with their test details, or selecting multiple candidates and assigning them to a test session in one go. Key uses in a university context:
+
+An administrator can schedule an entire class or cohort for an exam in just a few steps. For instance, if 100 students need to take the “Math 101 Final Exam” on a specific date, the Bulk Schedule function can register all 100 candidates to that test form and session simultaneously, rather than repeating the scheduling process 100 times.
+
+Bulk scheduling often includes the ability to set common parameters (same test form, date, time, location or online proctoring settings) for all selected candidates, streamlining exam setup. It can also provide a confirmation or report of which candidates were successfully scheduled or if any scheduling conflicts occurred.
+
+Because this permission is Edit Rights, the user can not only perform bulk scheduling, but also possibly undo or adjust bulk schedules (for example, unscheduling a group if a mistake was made, or adjusting the session details for all if needed).
+
+This role is typically given to exam coordinators in the program who manage large-scale exam logistics. Including Bulk Schedule by default in the University Model acknowledges that university exams often involve scheduling big groups of students at once, so it’s an essential efficiency tool.
+
+Candidate Review
+
+Permission: Candidate Review – Edit Rights
+
+Capability: The Candidate Review role enables users to set up and manage candidate review sessions. Candidate Review is a feature that allows candidates (students) to review their own test results or scripts under supervised conditions, usually after an exam. With this role, a user can:
+
+Schedule a review session for selected candidates and tests. For example, after results are released, the program might allow students to come in on a certain date to review their exam answers, see which questions they got wrong, and view examiner comments or the marking scheme (if the policy permits). The Candidate Review module in Surpass supports creating such sessions where specific test forms are opened in a read-only mode for the candidate.
+
+Configure what the candidate can see during the review (score only, questions and the candidate’s answers, correct answers or rationales if allowed, etc.) and the time window for the review. They can generate secure login details or use the platform’s existing candidate logins to facilitate the session.
+
+Manage the review status, such as marking a review session as completed or verifying that the candidate’s review did not breach any rules (e.g., ensuring they didn’t take screenshots if that’s disallowed).
+
+In a university scenario, this is useful for transparency and learning – students can learn from their mistakes by seeing the exam afterward. Not all programs will use this feature, but it’s included by default so that programs have the option to provide post-exam reviews or handle post-exam appeals in a controlled way. If a program doesn’t conduct review sessions, simply not assigning this role means the feature won’t be used, but having it available makes the model more flexible.
+
+Grade
+
+Permissions: Grade Scripts – Edit Rights; Upload Additional Files – Edit Rights; Change Center By Marker – Edit Rights; Void Test – Edit Rights; Override Auto-Grade – Edit Rights; Enable Override User Associations – Edit Rights
+
+Capability: The Grade role is intended for markers or graders – the people who evaluate candidate responses and assign scores for questions that are not auto-scored. It encompasses a range of permissions for handling the grading process and managing the outcomes of that grading:
+
+Grade Scripts: This core permission allows the user to open candidates’ test scripts in the grading interface and assign marks to responses. For questions like essays, short answers, file uploads, or any item that requires human evaluation, the grader enters the score per rubric. They can navigate through each candidate’s script, question by question, and input marks or select score levels. This permission essentially gives access to the Marking screen for any tests that require manual marking in the center’s subjects.
+
+Upload Additional Files: While grading, a user might need to attach supplementary files to a candidate’s record. For example, if a student submitted an external document or an image for an answer outside of the system (or if the grader wants to attach scanned paperwork, like a formula sheet the student used), this permission lets the grader upload those files to be stored with the candidate’s script. It’s also used in cases where part of an exam was done on paper – the paper responses can be scanned and uploaded for record-keeping or further marking.
+
+Change Center By Marker: This permission is more specialized; it allows a user (marker) to change the center association of a script by marker action. In practice, this could be used if a candidate or a test was mistakenly assigned to the wrong center and needs to be reassigned to the correct program’s center. A marker with this permission could update the record so the results count under the correct center. Another usage could be if markers from one center are temporarily allowed to grade scripts from another (cross-center marking), this permission would let them override the default restriction and effectively “adopt” the script into their center for marking. By default, Surpass keeps center data separate, but this override ensures flexibility if, say, two programs collaborate on grading or an error needs correction.
+
+Void Test: The user can void a candidate’s test attempt. Voiding a test means the attempt is marked as invalid – for example, if a candidate was caught cheating, had a medical emergency, or there was a technical issue making the attempt unusable. When an attempt is voided, it typically is excluded from scoring and reporting, and the candidate might be allowed a retake depending on policy. The Grade role having this permission allows markers or exam managers to make that call upon reviewing the script (for instance, if the answers indicate a possible breach of conduct or the file is corrupted, etc.). Voiding requires justification (often the system will prompt for a reason), and then the test is essentially canceled.
+
+Override Auto-Grade: This important permission lets the grader adjust scores for questions that were auto-marked by the system. There are scenarios where an automatic marking might not fully capture a correct answer – for instance, an unexpected correct response not in the original key, or a question that was later deemed ambiguous. With override rights, the grader can manually change the score given by the system (up or down). This is often needed for quality assurance: e.g., giving credit for a misspelled answer that should have been correct, or zeroing out a response that was technically auto-marked but the student violated instructions. It adds a human layer to auto-graded questions when necessary.
+
+Enable Override User Associations: Similar to the Change Center by Marker concept, this permission allows overriding the usual user-to-center or user-to-subject association rules. In grading, this might mean a user can be assigned to mark scripts that they normally wouldn’t have access to due to their user association. For example, if a program temporarily brings in a grader from another department (center) to help, enabling override user associations would let them view and grade the scripts even if those scripts are not in their own center. It essentially relaxes the access control for specific override cases. In day-to-day use, this is not common, but it’s provided so that the system admin can allow cross-center or cross-subject grading in special circumstances (with the appropriate auditing of who did what).
+
+Collectively, the Grade role ensures that each university program can conduct all necessary grading tasks on their exams. Markers in the program have full control to score responses, manage any additional files or evidence, correct auto-marking when needed, and handle exceptional cases like voiding attempts. The inclusion of override permissions means that, while the model is center-specific, there is room for collaboration or correction if needed – but those actions are controlled by granting this specialized capability to certain users only.
+
+Monitor Exam
+
+Permissions: Proctor Test – Edit Rights; Advanced Modify Duration – Edit Rights; Upload Responses – Edit Rights; Change Associated Center – Edit Rights; Proctor Void Test – Edit Rights; Add Extra Time to tests with strict control for reasonable adjustments – Edit Rights; Enable Override User Associations – Edit Rights
+
+Capability: The Monitor Exam role is designed for live exam supervision – typically invigilators (proctors) who oversee exam sessions. It grants a user access to the tools needed during the test delivery to ensure everything runs smoothly and to intervene if necessary. Capabilities include:
+
+Proctor Test: This gives access to the Invigilation (Proctoring) screen in Surpass. The user can see all ongoing or upcoming tests in their center that are in progress or about to start. They can monitor candidates’ status (e.g., who has started, who is in progress, if anyone is disconnected or paused). From this screen, the proctor can perform actions like start/unlock tests (if a test requires an invigilator to unlock it at the start), pause tests (in case of disruptions), resume them, or terminate them. Essentially, Proctor Test is the core permission that turns on the live control features for managing a test session.
+
+Advanced Modify Duration: This permission allows the proctor to adjust the time remaining on a candidate’s test in real-time. While basic time adjustments might be set up before the test (through reasonable adjustments for candidates), this advanced control is useful if something unexpected happens during the exam. For example, if there’s a technical delay or a fire alarm, the proctor could pause the test and later use advanced modify duration to add, say, 5 extra minutes to all candidates’ timers to compensate. It can also be used to grant additional time on the fly if a candidate’s accommodation wasn’t properly applied or if an issue arises. The phrase “strict control for reasonable adjustments” implies that any added time may require selecting a reason (like an approved accommodation) and is logged to maintain security.
+
+Upload Responses: In cases where candidates have to produce responses outside the Surpass test interface, or if the system goes offline and responses are recorded on paper, this permission lets the proctor upload those responses into the system after the fact. For example, if an exam had to switch to paper due to a technical outage, the invigilator can later scan and upload the answer sheets to each candidate’s record so that grading can continue within Surpass. Another scenario is for certain question types (like an essay written on paper or drawings done by the candidate) – the proctor can collect those and attach them. Essentially, it provides a way to ensure all candidate answers are captured in the system, even if they were generated off-system.
+
+Change Associated Center: Similar to the Grade role’s center override, this permission lets the proctor change the center association of a candidate’s test attempt during or after the session. If it’s discovered mid-exam that a candidate was scheduled under the wrong center, a proctor could adjust it so the attempt is attributed to the correct program. This helps maintain data integrity and ensures results are not mis-filed under an incorrect center. It’s a rare action but important for those edge cases where an administrative error needs fixing in the moment.
+
+Proctor Void Test: The proctor has the authority to void a test attempt on the spot. If a candidate is caught cheating, becomes ill, or if a serious technical malfunction occurs, the invigilator can void the attempt immediately. This would typically eject the candidate from the test and mark that attempt as voided in the system (requiring a justification note). The candidate would then not receive a score for that attempt and could be rescheduled for a retake if policy allows. Having proctors empowered to void tests ensures swift action in maintaining exam integrity and dealing with incidents in real time, rather than only after the fact.
+
+Add Extra Time (strict RA control): This permission is specifically to handle pre-approved extra time accommodations in a controlled way. It allows scheduling or adding extra time for tests, but only within the rules set by Reasonable Adjustments. In practice, if a candidate has an accommodation for 25% extra time, this permission would enable the proctor or scheduler to add that extra time when setting up the test or even during the test if it wasn’t applied. The “strict control” part means the system likely requires the candidate to have a flag or an approved adjustment reason to use this feature – it’s not an arbitrary add-time-for-anyone, but rather a regulated one. (Note: This overlaps with scheduling, but since it’s listed here, proctors might also be able to handle last-minute confirmations of extra time.)
+
+Enable Override User Associations: As with the Grade role, this allows the proctor to override normal association limitations. In a monitoring context, this might allow a proctor from one center to view or manage a test sitting in another center (if, say, two exam sessions from different programs are happening in the same room and one proctor oversees both). By default, an invigilator sees only their center’s candidates, but with override, a trusted user could handle multi-center scenarios or step in to help another program’s exam if granted permission. It’s an extra flexibility measure, used only when needed.
+
+With the Monitor Exam role, a university program can assign proctors who have full control over the conduct of exams. These permissions ensure that during exam delivery, authorized staff can handle any necessary action to keep the exam running fairly and smoothly. By including advanced controls (like modifying time and voiding attempts), the model prepares each program to deal with common examination contingencies without having to involve higher-level administrators.
+
+Schedule
+
+Permissions: Schedule Test – Edit Rights; Print Proctoring Pack – Edit Rights; Schedule extra time for tests with strict control for reasonable adjustments – Edit Rights; Reveal Test Forms – Edit Rights
+
+Capability: The Schedule role is for users responsible for planning and scheduling exam sessions. It provides the ability to set up when and where exams will take place and manage scheduling details for candidates. The permissions and their uses are:
+
+Schedule Test: Allows the user to schedule candidates for a test. This is the primary scheduling function – the user can select a subject, choose a test (and a specific test form if multiple are available), then assign one or more candidates to that test at a given date, time, and location or delivery method (test center or online). They can set up individual exam sessions or schedule in bulk (note: Bulk scheduling is a separate role, but a scheduler can still schedule multiple people one by one or via small groups). Essentially, this is the core function to register candidates for an exam sitting. The user can also edit or cancel scheduled sessions as needed (with edit rights).
+
+Print Proctoring Pack: This permission enables the user to generate and print the official Proctoring (Invigilation) Pack for a scheduled test session. A proctoring pack typically includes documents such as:
+
+An attendance register (list of candidates expected, with room to mark present/absent).
+
+An invigilation report form for noting any incidents during the exam.
+
+Keycode slips or login credentials for each candidate (often printed as tear-off strips or individual pages to hand to candidates so they can launch their exam).
+With this permission, once a test is scheduled, the exam coordinator can print out all necessary materials to run the exam session. This is especially useful for in-person test sessions at a center. The pack ensures the proctor has all information needed (who should be there, what codes to give out, etc.).
+
+Schedule Extra Time (RA control): This overlaps with the earlier Monitor Exam permission, but here it’s used at the scheduling stage. It allows the scheduler to allocate additional time for candidates who have a Reasonable Adjustment on file, directly when creating the schedule. For example, if a student is entitled to time-and-a-half, the scheduler can set their exam duration appropriately longer than the standard time while scheduling. The system likely only permits this if the candidate’s profile or the scheduling options indicate an approved accommodation, thereby maintaining “strict control.” This ensures accommodations are applied correctly and only when warranted.
+
+Reveal Test Forms: This permission grants the ability to reveal or view the content of test forms that have been scheduled, typically for verification or review purposes. By default, Surpass may keep test form contents hidden to maintain security (for example, proctors scheduling exams might not automatically have the right to see all the questions). With “Reveal Test Forms,” an authorized user can access the test form details (the actual items/questions) associated with a scheduled test. In a university context, this could be used if an academic lead wants to double-check the form that will be delivered, or to ensure the correct form version was scheduled. It might also allow printing a copy of the test paper if needed for an archive or for an accessible format (e.g., printing a Braille or large-print version as an accommodation). Essentially, it lifts the veil of security on the test content for those who have a need to know, under controlled circumstances.
+
+By assigning the Schedule role, each program can manage its own exam timetable and candidate assignments without central intervention. The scheduling staff can ensure every student is in the system for their exam, all paperwork is prepared, accommodations are handled, and they have oversight of the exam content when necessary. This autonomy is key in a multi-program environment, as each program often has a distinct exam schedule and procedures.
+
+View Results
+
+Permissions: Test and Candidate Reports – Edit Rights; Report Print – Edit Rights
+
+Capability: The View Results role is a read-only/reporting role that allows users to see the outcomes of exams. Typically assigned to program administrators, instructors, or stakeholders who need insight into performance but do not need to alter anything. The capabilities include:
+
+Test and Candidate Reports: The user can access results screens and reports that show candidate scores, test outcomes, and related data. This likely covers the Results screen in Test Administration and possibly some standard reports like a list of candidates and their scores per test, or a test summary (average scores, highest/lowest, etc.). With edit rights here, it doesn’t mean they can change results (results aren’t editable via reports), but it means they have full access to view any data and use interactive features (like filtering, exporting). They can drill down to individual candidate records or view overall statistics for their center’s tests.
+
+Report Print: The user can print or export these reports. For instance, they can print an individual candidate’s transcript of results or a certificate, or export a whole cohort’s results to PDF/Excel for analysis. Printing might also involve generating official result documents or using built-in report templates (e.g., a competency report or item analysis per test if accessible via this permission).
+
+Essentially, View Results ensures that those who need to know how candidates performed (such as faculty reviewing their class’s exam results, or a program director generating an official report of pass rates) can retrieve that information themselves from Surpass. They don’t need higher privileges to manage or change anything – this role cleanly separates the viewing of data from the manipulation of data. By including it in the default model, every program can grant view-only access to appropriate staff (for example, giving a course instructor the ability to see their students’ scores without giving them any ability to edit content or interfere with exam administration processes).
+
+Reporting Module Roles
+
+The Reporting module contains more advanced or specialized reporting and analysis tools. In the University Model default configuration, two roles are included to cover re-scoring and general report access.
+
+Rescore Candidate Script
+
+Permission: Rescore Candidate Script – Edit Rights
+
+Capability: This permission allows a user to rescore a candidate’s test attempt. Rescoring is typically used when there has been a change after the test was initially scored – for example, if an answer key was updated (perhaps an alternative correct answer was identified post-exam, or a flawed question is given full credit to all candidates). Instead of manually adjusting each candidate’s score, the user can initiate a rescore process for that script which re-applies the scoring logic with the updated information. What this role does:
+
+The user can select a specific candidate’s test attempt and trigger the system to recalculate the score. The Surpass platform will then re-evaluate all responses for that attempt against the current scoring rules and update the results accordingly.
+
+The permission is fine-grained to candidate script level, meaning it’s done one script at a time. This is useful if an issue affected only a subset of candidates or if one person’s data needs correction. (There might be a separate “Re-grade” function for bulk re-scoring of all candidates on a test – see the optional roles later – but Rescore Candidate Script is targeted.)
+
+After rescore, the updated results would replace the old ones for that candidate, and the user could then view or release the corrected results. The system likely logs that a rescore was done for audit purposes.
+
+In a university setting, this could be used for things like correcting a scoring mistake discovered post-exam or applying grace marks. For example, if question 10 was found to have two valid answers instead of one, the admin could adjust the key and rescore each affected student’s script to award points where due. By giving this ability in the default model, programs can handle minor scoring adjustments themselves quickly, ensuring fairness and accuracy in grading.
+
+View Reports
+
+Permission: View Reports – Edit Rights
+
+Capability: The View Reports role gives a user access to the broader reporting module of Surpass, which may include a suite of standardized reports and data exports beyond the immediate test results. With this permission, a user can:
+
+Access the Reports section of Surpass, where they can run various reports on item performance, test statistics, center activity, etc. This could include item analysis reports (like facility values and distractor analysis for questions), test analysis (like reliability, mean scores, standard deviations for an exam), or operational reports (such as how many tests were delivered in a date range, or user activity logs).
+
+Customize and generate these reports as needed for their center. Since it’s edit rights, they can likely select parameters (choose which test or date range, etc.) and produce the output. They could also possibly save custom report settings if the system allows.
+
+Export or print the reports (though Report Print as a separate permission was part of the View Results role; if not given here separately, it’s possible general report export is encompassed in “View Reports” capability).
+
+The difference between View Reports and Test and Candidate Reports (from the View Results role above) is mainly scope. View Results is focused on exam results and basic candidate performance, whereas View Reports covers deeper analytics and possibly administrative reports. In the University Model, giving programs the View Reports role means they don’t need to request data from a central team – they can self-serve many metrics about their exams. For instance, a program’s psychometrician or quality officer could run an item analysis after each exam to see how questions performed, or a report on all candidates who took a certain exam across the year. This supports data-driven decision making at the program level.
+
+Optional Additional Roles (Not Included by Default)
+
+In addition to the default roles above, Surpass offers other roles and permissions at the center level. In the University Model configuration, these roles are withheld by default to keep the system streamlined and avoid overwhelming new program administrators with too many features. However, these roles can be enabled for a center if the program’s needs call for their functionality. Below we outline these optional roles and explain their typical use cases and why they might be left out initially:
+
+Additional Test Administration Roles (Optional)
+
+Moderate: This role would allow users to access the Moderation screen (or process) for exam scripts. Moderation is typically a post-marking quality assurance step, where a second marker or an internal verifier (IQA – Internal Quality Assurer) reviews the marks given by the first marker to ensure consistency and fairness. If enabled, a user with the Moderate role can view all scripts that have been marked and are awaiting moderation, adjust scores if necessary, and finalize them. In an awarding-body context this is crucial, but in many university programs, especially those doing on-screen marking in real time, a formal moderation stage might not be part of the workflow (instructors often double-check their own marking or the department has other checks). Therefore, Moderate is not included by default to keep the marking process simple – one round of grading with audit/re-mark as needed. Programs that have an internal double-marking policy or need an IQA step can choose to enable this role for specific users (e.g., a chief examiner who reviews a sample of scripts or all borderline fails). Enabling it would integrate an extra layer of oversight into the marking process for that program.
+
+Read Only Schedule: This role provides view-only access to the scheduling information without the ability to create or change schedules. A user with Read Only Schedule could, for instance, see when and where exams are scheduled and which candidates are assigned, but could not modify those details. By default, this is omitted because if someone needs to see schedule info, often giving them the Schedule role (edit) is acceptable and they will simply not make changes they’re not supposed to. However, some programs might have a requirement to allow certain staff (like department heads or observers) to monitor the exam timetable without risking accidental changes. In such cases, enabling a Read Only Schedule role is safer. This could be activated for a program if, for example, an academic administrator needs to keep track of all exam sessions but actual scheduling is done by another team.
+
+Re-grade: The Re-grade role would typically allow broader re-scoring operations than the single-script “Rescore” permission. This might include re-grading all candidates for a test form after an update to an item or scoring rule. Essentially, it’s a bulk rescoring tool. The reason it’s not given by default is that it’s a powerful operation that could affect many records at once, and using it requires caution and usually involvement of senior administrators or psychometric staff. Many programs won’t frequently need to re-grade entire exams (especially if content is stable), so to avoid misuse, it’s left off. If a program anticipates the need to occasionally nullify a question or adjust scoring for an entire exam after delivery, they could enable the Re-grade role for an authorized user. This would let that user initiate a re-grade process (for example, drop Question 5 from scoring for all candidates and recalc their scores). Typically, this role might come into play for high-stakes programs that have formal review of item performance post-test, but not for everyday use.
+
+Upload Paper Tests: This role allows users to input or upload the results of paper-based tests into Surpass. If a test is delivered on paper (offline), a center can later upload candidates’ answers or scores so that they’re recorded in the system (for consolidated reporting and possibly for on-screen marking if scanning). By default, the University Model assumes programs will primarily use Surpass for computer-based testing, so this role is not included. Many university programs have moved away from paper, or if they use paper exams, they might use a different workflow entirely. However, should a program still rely on paper exams for some courses (or as a contingency plan), enabling the Upload Paper Tests role would be beneficial. It would allow that program’s staff to capture those paper exam results in Surpass – for example, by scanning answer sheets or entering scores manually for each candidate – thus keeping all assessment data in one platform. Enabling this ensures that even traditional exam formats can be accommodated.
+
+Tasks Module Roles (Optional)
+
+Surpass includes a Tasks module, which is a workflow tool for managing item development and review processes (such as item writing assignments, peer reviews, standard setting activities, etc.). By default, the University Model does not include Task-related roles to avoid complexity, especially if a program is small or just starting with basic item creation without formal task workflows. However, if a university program wants to utilize Surpass’s project management features for assessments, the following roles can be enabled:
+
+Task Administrator: (Also known as Task Manager in some contexts) This role allows a user to create, configure, and manage tasks within the system. A Task Administrator can set up new tasks such as Authoring tasks (for writers to create items), Review tasks (for SMEs to review a batch of items), Standard Setting tasks, or general tasks. They can select which items or subjects the task will cover, assign users as task assignees or lead assignees, set deadlines, and monitor progress. Essentially, they oversee the workflow: they decide who does what and by when, and they can finalize or close tasks once completed. If a program has a larger team and wants to coordinate item development formally (for example, at a College of Medicine program that requires peer review of all questions), a Task Administrator role for a content manager would be very useful. This role is withheld by default because not all programs need this level of structured workflow – some may prefer ad-hoc item writing and manual review rather than using the task management system.
+
+Task Assignee: This role is for the individuals who will be working on tasks assigned to them (item writers, reviewers, etc.). A Task Assignee can view the tasks they have been added to, open the items or content within those tasks, and complete the work (such as writing items, providing reviews or ratings, commenting, etc., depending on the task type). They typically see a simplified interface focused on just their tasks. By default, if tasks are not used, this role is unnecessary. But if a program enables tasks, the relevant staff (all item authors or reviewers participating in the task workflow) would be given the Task Assignee role so they can access and perform their task assignments. Without it, those users wouldn’t even see the Tasks area.
+
+Note: Both Task roles can be used in tandem – e.g., one or two people in the program are Task Administrators who set up tasks, and all the contributors are Task Assignees who execute the tasks. Surpass tasks also allow tracking progress (with dashboards like donut charts showing completion rates) and sending notifications. If a program has complex content development cycles or involves many external reviewers, leveraging Tasks can greatly improve organization. But since it adds another layer of complexity to the user experience, it’s kept optional in the University Model.
+
+Rationale for Excluding by Default: The above optional roles are not part of the standard University Model assignment because the model aims to be a simplified starting point. The core roles provided by default cover most needs for creating content, scheduling exams, delivering them, and managing results. The optional roles cater to more specialized or advanced processes:
+
+Moderation and re-grading: often needed in high-stakes testing or formal qualification scenarios (e.g., examination boards) rather than typical university course assessments. If a university program treats its exams like high-stakes certification (e.g., medical school finals), they might opt to include moderation – otherwise, one round of grading with audits is usually sufficient.
+
+Read-only and backup methods: like read-only schedule or uploading paper results are situational. Many programs won’t use paper exams or need separate viewer roles, so those are added only if required.
+
+Task management: great for extensive collaborative authoring efforts, but not every program will have the scale or need to implement this. Many universities might manage item writing with smaller teams informally, especially at program launch.
+
+Each program in the multi-center setup can decide to toggle these roles on if and when they add value. Importantly, because roles are center-specific, enabling an optional role for one program does not affect others – maintaining the autonomy of each “university” within the Surpass instance.
+
+Conclusion
+
+The Surpass University Model’s roles and permissions structure empowers universities to self-manage their assessment content and processes in a multi-tenant environment. By assigning these defined roles at the center level, each academic program gets a tailored subset of Surpass functionality that matches their needs – from creating subjects and items, through test assembly, scheduling, proctoring, and grading, all the way to results analysis. The model balances comprehensiveness (covering all essential capabilities via roles like Create Tests, Grade, Monitor, etc.) with simplicity (omitting highly specialized roles unless needed).
+
+Using this model, a university can ensure that:
+
+Item authors only access what they should (the item bank for their subjects in a controlled manner).
+
+Exam managers can set up and deliver tests to their students independently.
+
+Invigilators and graders have the tools to do their jobs effectively during and after exams.
+
+Administrative staff and faculty can view outcomes and reports to inform teaching and improve exams.
+
+And if the program’s requirements grow or change (for example, introducing a formal review process or a paper-based component), the Surpass platform’s flexible permission system allows the introduction of additional roles like Moderate or Task Administrator at any time. By starting with the well-defined University Model roles and then expanding as needed, institutions can leverage Surpass to its fullest potential while keeping the user experience intuitive for each role.
+
+This documentation should serve as a reference for understanding what each role in the University Model can do, helping program administrators assign the correct roles to their team members and explaining the functionality available in their Surpass center. Each role name corresponds to a set of permissions that can be cross-referenced in the Surpass Help documentation for further technical details, ensuring alignment with the official definitions.

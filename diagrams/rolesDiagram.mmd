@@ -1,0 +1,68 @@
+graph TB
+                subgraph SURPASS["Surpass University Model"]
+                    direction TB
+                    
+                    subgraph SETUP["Setup Module - 4 roles"]
+                        direction LR
+                        A1["Create Subjects"]
+                        A2["Manage Candidates"]
+                        A3["Manage Subjects"]
+                        A4["Manage Users"]
+                    end
+                    
+                    subgraph AUTHORING["Item Authoring Module - 1 role"]
+                        direction LR
+                        B1["Universities<br/>Item Bank Only<br/>Custom Role"]
+                    end
+                    
+                    subgraph CREATION["Test Creation Module - 1 role"]
+                        direction LR
+                        C1["Create Tests"]
+                    end
+                    
+                    subgraph ADMIN["Test Administration Module - 6 roles"]
+                        direction TB
+                        D1["Audit"]
+                        D2["Bulk Schedule"]
+                        D3["Candidate Review"]
+                        D4["Grade"]
+                        D5["Monitor Exam"]
+                        D6["Schedule"]
+                        D7["View Results"]
+                    end
+                    
+                    subgraph REPORTING["Reporting Module - 2 roles"]
+                        direction LR
+                        E1["Rescore Candidate<br/>Script"]
+                        E2["View Reports"]
+                    end
+                    
+                    %% Flow connections with labels
+                    SETUP -.->|Foundation Data| AUTHORING
+                    AUTHORING -.->|Content Ready| CREATION
+                    CREATION -.->|Tests Built| ADMIN
+                    ADMIN -.->|Results Generated| REPORTING
+                    
+                    %% Center isolation concept
+                    subgraph CENTER["University Program Center"]
+                        direction TB
+                        ISOLATED["Isolated Environment<br/>Private content space<br/>Center-level permissions<br/>Independent operations"]
+                    end
+                    
+                    SURPASS -.->|Each program operates in| CENTER
+                end
+                
+                %% Styling
+                classDef setupStyle fill:#d1fae5,stroke:#065f46,stroke-width:2px,color:#065f46
+                classDef authoringStyle fill:#e9d5ff,stroke:#581c87,stroke-width:2px,color:#581c87
+                classDef creationStyle fill:#fef3c7,stroke:#92400e,stroke-width:2px,color:#92400e
+                classDef adminStyle fill:#fee2e2,stroke:#991b1b,stroke-width:2px,color:#991b1b
+                classDef reportingStyle fill:#dbeafe,stroke:#1e40af,stroke-width:2px,color:#1e40af
+                classDef centerStyle fill:#f3f4f6,stroke:#374151,stroke-width:3px,color:#374151
+                
+                class A1,A2,A3,A4 setupStyle
+                class B1 authoringStyle
+                class C1 creationStyle
+                class D1,D2,D3,D4,D5,D6,D7 adminStyle
+                class E1,E2 reportingStyle
+                class ISOLATED centerStyle
