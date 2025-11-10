@@ -20,7 +20,7 @@ graph TB
                         C1["Create Tests"]
                     end
                     
-                    subgraph ADMIN["Test Administration Module - 6 roles"]
+                    subgraph ADMIN["Test Administration Module - 7 roles"]
                         direction TB
                         D1["Audit"]
                         D2["Bulk Schedule"]
@@ -42,15 +42,15 @@ graph TB
                     AUTHORING -.->|Content Ready| CREATION
                     CREATION -.->|Tests Built| ADMIN
                     ADMIN -.->|Results Generated| REPORTING
-                    
-                    %% Center isolation concept
-                    subgraph CENTER["University Program Center"]
-                        direction TB
-                        ISOLATED["Isolated Environment<br/>Private content space<br/>Center-level permissions<br/>Independent operations"]
-                    end
-                    
-                    SURPASS -.->|Each program operates in| CENTER
                 end
+                
+                %% Center isolation concept (separate from main platform)
+                subgraph CENTER["University Program Center"]
+                    direction TB
+                    ISOLATED["Isolated Environment<br/>Private content space<br/>Center-level permissions<br/>Independent operations"]
+                end
+                
+                SURPASS -.->|Each program operates in| CENTER
                 
                 %% Styling
                 classDef setupStyle fill:#d1fae5,stroke:#065f46,stroke-width:2px,color:#065f46
